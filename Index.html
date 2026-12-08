@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rajasthan PYQ Hub - पुराने प्रश्न पत्र डाउनलोड करें</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        /* हेडर डिज़ाइन */
+        header {
+            background: linear-gradient(135deg, #d35400, #e67e22);
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        /* सर्च बार और फ़िल्टर */
+        .controls {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 15px;
+            text-align: center;
+        }
+        #searchInput {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 16px;
+            border: 2px solid #e67e22;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            outline: none;
+        }
+        .filter-btns {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+        .filter-btn {
+            background: white;
+            border: 1px solid #d35400;
+            color: #d35400;
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: #d35400;
+            color: white;
+        }
+        /* पेपर लिस्ट कार्ड्स */
+        .container {
+            max-width: 800px;
+            margin: 10px auto 40px;
+            padding: 0 15px;
+        }
+        .paper-card {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+            border-left: 5px solid #e67e22;
+        }
+        .paper-info h3 {
+            font-size: 16px;
+            color: #2c3e50;
+            margin-bottom: 4px;
+        }
+        .paper-info span {
+            font-size: 12px;
+            background: #fdf2e9;
+            color: #d35400;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .download-btn {
+            background-color: #27ae60;
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            white-space: nowrap;
+            margin-left: 10px;
+        }
+        .download-btn:hover {
+            background-color: #219150;
+        }
+        /* फुटर */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #2c3e50;
+            color: white;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Rajasthan PYQ Hub</h1>
+        <p>RPSC, RSSB, REET, CET और Police के पुराने प्रश्न पत्र (PDF)</p>
+    </header>
+
+    <div class="controls">
+        <input type="text" id="searchInput" onkeyup="searchPapers()" placeholder="पेपर का नाम या साल लिखकर खोजें (जैसे: REET, CET, Patwar)...">
+        
+        <div class="filter-btns">
+            <button class="filter-btn active" onclick="filterCategory('all', this)">सभी पेपर</button>
+            <button class="filter-btn" onclick="filterCategory('RPSC', this)">RPSC</button>
+            <button class="filter-btn" onclick="filterCategory('RSSB', this)">RSSB (CET/Patwar)</button>
+            <button class="filter-btn" onclick="filterCategory('REET', this)">REET</button>
+            <button class="filter-btn" onclick="filterCategory('POLICE', this)">Police</button>
+        </div>
+    </div>
+
+    <div class="container" id="paperList">
+        
+        <!-- पेपर 1 -->
+        <div class="paper-card" data-category="RSSB">
+            <div class="paper-info">
+                <h3>Rajasthan CET (12th Level) Question Paper</h3>
+                <span>RSSB • 2024 • Shift 1</span>
+            </div>
+            <!-- यहाँ # की जगह अपना Google Drive PDF लिंक डालें -->
+            <a href="#" target="_blank" class="download-btn">Download PDF</a>
+        </div>
+
+        <!-- पेपर 2 -->
+        <div class="paper-card" data-category="RPSC">
+            <div class="paper-info">
+                <h3>RPSC RAS Prelims General Knowledge Paper</h3>
+                <span>RPSC • 2023 • Prelims</span>
+            </div>
+            <!-- यहाँ # की जगह अपना Google Drive PDF लिंक डालें -->
+            <a href="#" target="_blank" class="download-btn">Download PDF</a>
+        </div>
+
+        <!-- पेपर 3 -->
+        <div class="paper-card" data-category="REET">
+            <div class="paper-info">
+                <h3>REET Level-1 Main Exam Question Paper</h3>
+                <span>REET • 2023 • All Subjects</span>
+            </div>
+            <!-- यहाँ # की जगह अपना Google Drive PDF लिंक डालें -->
+            <a href="#" target="_blank" class="download-btn">Download PDF</a>
+        </div>
+
+        <!-- पेपर 4 -->
+        <div class="paper-card" data-category="RSSB">
+            <div class="paper-info">
+                <h3>Rajasthan Patwari Exam Question Paper</h3>
+                <span>RSSB • 2021 • Shift 2</span>
+            </div>
+            <!-- यहाँ # की जगह अपना Google Drive PDF लिंक डालें -->
+            <a href="#" target="_blank" class="download-btn">Download PDF</a>
+        </div>
+
+        <!-- पेपर 5 -->
+        <div class="paper-card" data-category="POLICE">
+            <div class="paper-info">
+                <h3>Rajasthan Police Constable Question Paper</h3>
+                <span>POLICE • 2022 • Morning Shift</span>
+            </div>
+            <!-- यहाँ # की जगह अपना Google Drive PDF लिंक डालें -->
+            <a href="#" target="_blank" class="download-btn">Download PDF</a>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Rajasthan PYQ Hub | छात्रों की सहायता के लिए निःशुल्क पोर्टल</p>
+    </footer>
+
+    <script>
+        // सर्च फ़ंक्शन
+        function searchPapers() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let cards = document.getElementsByClassName('paper-card');
+            
+            for (let i = 0; i < cards.length; i++) {
+                let title = cards[i].getElementsByTagName('h3')[0].innerText.toLowerCase();
+                let tag = cards[i].getElementsByTagName('span')[0].innerText.toLowerCase();
+                if (title.includes(input) || tag.includes(input)) {
+                    cards[i].style.display = "flex";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+
+        // कैटेगरी फ़िल्टर फ़ंक्शन
+        function filterCategory(category, btn) {
+            let buttons = document.getElementsByClassName('filter-btn');
+            for (let b of buttons) {
+                b.classList.remove('active');
+            }
+            btn.classList.add('active');
+
+            let cards = document.getElementsByClassName('paper-card');
+            for (let i = 0; i < cards.length; i++) {
+                if (category === 'all' || cards[i].getAttribute('data-category') === category) {
+                    cards[i].style.display = "flex";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
